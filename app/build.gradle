@@ -1,0 +1,51 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localProperties.load(new FileInputStream(localPropertiesFile))
+}
+
+android {
+    namespace 'com.example.lpconsenttest'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.example.lpconsenttest"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField "String", "LEANPLUM_APP_ID", "\"${localProperties.getProperty('LEANPLUM_APP_ID', '')}\""
+        buildConfigField "String", "LEANPLUM_DEV_KEY", "\"${localProperties.getProperty('LEANPLUM_DEV_KEY', '')}\""
+        buildConfigField "String", "LEANPLUM_PROD_KEY", "\"${localProperties.getProperty('LEANPLUM_PROD_KEY', '')}\""
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+    implementation libs.androidx.appcompat
+    implementation libs.leanplum.core
+    implementation libs.okhttp
+    testImplementation libs.junit
+    androidTestImplementation libs.androidx.junit
+    androidTestImplementation libs.androidx.espresso.core
+}
